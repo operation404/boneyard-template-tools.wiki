@@ -1,2 +1,2 @@
 - [Template-Token Collision Detection](https://github.com/operation404/boneyard-template-tools/wiki/Template%E2%80%90Token-Collision-Detection)
-- [Template Previews]()
+- [Template Previews](https://github.com/operation404/boneyard-template-tools/wiki/Previewed-Templates)
