@@ -1,4 +1,4 @@
-- [Template-Token Collision Detection](#template-token-collision-detection)
+- [Core Document Extension](#core-document-extension)
 - [Document Instance Methods](#document-instance-methods)
   - [Template Instance Methods](#template-instance-methods)
   - [Token Instance Methods](#token-instance-methods)
@@ -7,7 +7,7 @@
 
 ***
 
-## Template-Token Collision Detection
+## Core Document Extension
 
 The default Foundry `MeasuredTemplateDocument` and `TokenDocument` classes are respectively extended as `ByMeasuredTemplateDocument` and `ByTokenDocument`. Each subclass provides new instance methods that can be used to test for collision with either a specific document of the opposite type or to find all of said documents that it collides with. These methods are accessible directly from instances of the document classes.
 
@@ -30,9 +30,9 @@ const templateCollides = tokenDoc.collidesTemplate(templateDoc);
 const templatesArray = tokenDoc.getTemplates();
 ```
 
-### Document Instance Methods
+## Document Instance Methods
 
-#### Template Instance Methods
+### Template Instance Methods
 
 `collidesToken` is the method which implements all collision detection logic, and is ultimately called by all other collision methods provided by this module. All of the options fields are optional and will use the default values defined in the module settings if no explicit values are passed. This method can be configured to return either a boolean representing a collision based on a certain tolerance or a ratio of the intersection's area to the token's or template's area. The boolean result is useful for simplifying collision results to a binary option, but the ratio can be used if one wishes to have different outcomes based on how much overlap there is with the token and template.
 
@@ -107,7 +107,7 @@ const templatesArray = tokenDoc.getTemplates();
     forEachToken(func, options)
 ```
 
-#### Token Instance Methods
+### Token Instance Methods
 
 `collidesTemplates` is a convenience method provided by the token document class. It is identical to calling the argument template's `collidesToken` method and passing the token as an argument.
 
@@ -132,7 +132,7 @@ const templatesArray = tokenDoc.getTemplates();
     getTemplates(options)
 ```
 
-### Collision Methods
+## Collision Methods
 
 There are 3 provided styles of token collision detection: center point, occupied grid spaces, and area intersection. The first two options generate a set of points and tests whether any of them are contained within a template. The last option generates a polygon representation of the token's area on the grid and then performs an intersection with the template. The list of collision styles can be accessed through `Boneyard.Template_Tools.COLLISION_METHOD`.
 
@@ -154,7 +154,7 @@ Boneyard.Template_Tools.TARGETING_MODES = {
 
 This example shows the collision styles using some example tokens of a lionfolk warrior, a worg, and an angel and assuming the smallest possible tolerance value. The point at the center of the lionfolk's token is inside the template, so it would result in a collision when using the `POINTS_CENTER` collision method. The worg's center point isn't inside of the template, but the center of some of the grid spaces that the token occupies are, so it would result in a collision when using the `GRID_SPACES_POINTS` collision method. Neither the center point of the angel or any of the grid spaces the angel occupies are inside of the template. However, the collision box of the angel overlaps with the template, resulting in an intersection with a non-zero area and therefore a collision when using the `AREA_INTERSECTION` collision method.
 
-### Token Collision Shapes
+## Token Collision Shapes
 
 There are 2 provided ways of representing token area on the grid: rectangles and circles. When using a rectangular representation, a rectangle is generated with the same width and height of the token on the grid. When using a circle representation, the center point of the circle is set to the token's center and the radius is half of either the token width or height, whichever is larger. The circle representation uses a polygon approximation for actual collision detection. This should have no tangible effect on collision accuracy in actual play, but is mentioned for clarity. The chosen representation can impact the results of token collision when using the `GRID_SPACES_POINTS` and `AREA_INTERSECTION` collision methods.
 
